@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>引越し荷物量チェック生成｜段ボール数とトラックサイズの目安｜引越し・新生活ナビ</title>
+<meta name="description" content="家族人数・間取り・大型家具から、段ボールの必要数とトラックサイズの目安、部屋別チェックリストをブラウザ内で生成できます。入力内容は送信・保存されません。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="canonical" href="https://omni-labo.github.io/hikkoshi-navi/nimotsu-check.html">
+<meta property="og:title" content="引越し荷物量チェック生成｜段ボール数とトラックサイズの目安">
+<meta property="og:description" content="人数・間取り・大型家具から段ボール数とトラックサイズの目安とチェックリストを生成できます。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://omni-labo.github.io/hikkoshi-navi/nimotsu-check.html">
+<meta property="og:site_name" content="引越し・新生活ナビ">
+<meta property="og:image" content="https://images.pexels.com/photos/4246107/pexels-photo-4246107.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"引越し荷物量チェック生成｜段ボール数とトラックサイズの目安","description":"人数・間取り・大型家具から段ボール数とトラックサイズの目安を生成する無料ツールです。","author":{"@type":"Organization","name":"暮らしラボ編集部"},"publisher":{"@type":"Organization","name":"引越し・新生活ナビ"},"mainEntityOfPage":"https://omni-labo.github.io/hikkoshi-navi/nimotsu-check.html","datePublished":"2026-12-17","dateModified":"2026-12-17"}
+</script>
+<style>
+.tool{background:#fff;border:1px solid #e3ddd2;border-radius:12px;padding:20px;margin:20px 0}
+.tool label{display:block;font-weight:700;margin:14px 0 6px}
+.tool select{width:100%;max-width:360px;padding:10px;font-size:16px;border:1px solid #bbb;border-radius:8px;box-sizing:border-box}
+.tool.items label{display:inline-block;font-weight:400;margin:6px 14px 6px 0}
+.tool button{margin:18px 10px 0 0;padding:12px 24px;font-size:16px;font-weight:700;border:0;border-radius:999px;background:#222;color:#fff;cursor:pointer}
+.result{margin-top:18px;padding:16px;background:#faf6ee;border-radius:10px;line-height:1.9}
+.result strong{font-size:1.25em}
+#checklist{width:100%;min-height:260px;padding:12px;font-size:15px;line-height:1.7;border:1px solid #bbb;border-radius:8px;box-sizing:border-box}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<header class="site-head"><div class="site-head-in">
+<a href="index.html" class="logo">引越し・新生活<span class="accent">ナビ</span><small>HIKKOSHI &amp; NEW LIFE NAVI</small></a>
+<nav class="site-nav"><a href="index.html#articles">記事一覧</a><a href="index.html#categories">カテゴリ</a><a href="privacy.html">運営者情報</a></nav>
+</div></header>
+<main class="wrap-narrow">
+<nav class="crumbs"><a href="index.html">トップ</a><span class="sep">›</span><span>準備</span><span class="sep">›</span><span>荷物量チェック生成</span></nav>
+<span class="kicker">準備・無料ツール</span>
+<h1 class="article-title">引越し荷物量チェック生成｜段ボール数とトラックサイズの目安</h1>
+<p class="lede">見積もりを取る前に、段ボールが何箱くらい要るか、トラックはどの大きさになりそうかをざっくり出します。あわせて部屋別の荷造りチェックリストも生成します。入力内容はブラウザ内だけで処理され、送信・保存はされません。</p>
+<div class="byline"><span class="who">暮らしラボ編集部</span><span>公開：2026年12月17日</span></div>
+<p class="pr-note">※この記事にはアフィリエイト広告（PR）が含まれます。</p>
+<figure class="photo"><img src="https://images.pexels.com/photos/4246107/pexels-photo-4246107.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="段ボールにテープを貼る男性"><figcaption>Photo: Pexels</figcaption></figure>
+
+<div class="prose">
+<section>
+<h2><span class="no">01</span>荷物量をチェックする</h2>
+<div class="tool">
+<label for="people">家族人数（同居人数）</label>
+<select id="people">
+<option value="1">1人</option><option value="2" selected>2人</option><option value="3">3人</option>
+<option value="4">4人</option><option value="5">5人</option><option value="6">6人以上</option>
+</select>
+<label for="rooms">今の住まいの間取り</label>
+<select id="rooms">
+<option value="12">1R</option><option value="15">1K・1DK</option><option value="22" selected>1LDK・2K・2DK</option>
+<option value="32">2LDK・3K・3DK</option><option value="42">3LDK・4K・4DK</option><option value="55">4LDK以上</option>
+</select>
+<label for="amount">荷物の多さ</label>
+<select id="amount">
+<option value="0.8">少なめ（家具・物が少ない）</option>
+<option value="1" selected>標準</option>
+<option value="1.3">多め（本・趣味用品・収納が多い）</option>
+</select>
+<label>大型家具・家電（あるものにチェック）</label>
+<div class="items">
+<label><input type="checkbox" class="big" value="4" data-name="ベッド"> ベッド</label>
+<label><input type="checkbox" class="big" value="5" data-name="ソファ"> ソファ</label>
+<label><input type="checkbox" class="big" value="5" data-name="大型冷蔵庫（400L以上）"> 大型冷蔵庫</label>
+<label><input type="checkbox" class="big" value="3" data-name="ドラム式洗濯機"> ドラム式洗濯機</label>
+<label><input type="checkbox" class="big" value="4" data-name="ダイニングテーブル・椅子"> ダイニング一式</label>
+<label><input type="checkbox" class="big" value="4" data-name="本棚・本が多い"> 本棚・本が多い</label>
+<label><input type="checkbox" class="big" value="3" data-name="自転車"> 自転車</label>
+<label><input type="checkbox" class="big" value="3" data-name="大型テレビ（50型以上）"> 大型テレビ</label>
+</div>
+<button type="button" id="calc">目安とチェックリストを生成</button>
+<div class="result" id="result" aria-live="polite">条件を選んで「生成」を押してください。</div>
+<label for="checklist">生成されたチェックリスト（コピーして使えます）</label>
+<textarea id="checklist" readonly placeholder="ここにチェックリストが出ます"></textarea>
+<button type="button" id="copy">チェックリストをコピー</button>
+<button type="button" id="print">印刷する</button>
+<p id="copymsg" aria-live="polite"></p>
+</div>
+</section>
+
+<section>
+<h2><span class="no">02</span>数字の根拠と注意</h2>
+<ul>
+<li>段ボール数の土台は、当サイトの<a href="danboru.html">梱包チェックリスト</a>で示している一般的な目安（単身10〜20箱、2人世帯20〜30箱、3〜4人家族30〜50箱）の中間値です。人数から出した値と間取りから出した値を平均し、荷物の多さで補正しています。</li>
+<li>トラックサイズは、段ボール数に大型家具・家電の分を足した「荷物スコア」からの目安です。15以下は軽トラック・単身パックの検討圏、25以下は1〜2tショート、40以下は2t、60以下は3t、それ以上は4t以上や複数台の検討圏として表示しています。</li>
+<li>実際の箱数・車両は、家具の寸法、階段・エレベーターの有無、業者の積み方で変わります。見積もり時はこの結果をそのまま確定値にせず、業者の訪問・オンライン見積もりで確認してください。</li>
+<li>重いもの（本・食器）は小さい箱、軽くてかさばるもの（衣類・寝具）は大きい箱が基本です。現金・通帳・印鑑・貴重品は業者荷物に混ぜず、自分で持ち運んでください。</li>
+</ul>
+</section>
+
+<section>
+<h2><span class="no">03</span>梱包資材を探す（PR）</h2>
+<p>業者の無料段ボールで足りるかは契約内容によります。不足分や緩衝材・布テープは、必要数が見えてからまとめて用意すると無駄が減ります。</p>
+<p style="text-align:center;margin:16px 0 4px;"><a href="//af.moshimo.com/af/c/click?a_id=5926960&p_id=170&pc_id=185&pl_id=4064" rel="nofollow" referrerpolicy="no-referrer-when-downgrade" attributionsrc>Amazonで新生活の準備グッズを探す</a><img src="//i.moshimo.com/af/i/impression?a_id=5926960&p_id=170&pc_id=185&pl_id=4064" width="1" height="1" style="border:none;" loading="lazy"></p>
+<p style="text-align:center;margin:16px 0 4px;"><a href="https://af.moshimo.com/af/c/click?a_id=5925529&p_id=54&pc_id=54&pl_id=616&url=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%E3%83%80%E3%83%B3%E3%83%9C%E3%83%BC%E3%83%AB%20%E5%BC%95%E8%B6%8A%E3%81%97%2F" rel="nofollow" referrerpolicy="no-referrer-when-downgrade" attributionsrc>楽天市場でダンボール 引越しを探す</a><img src="//i.moshimo.com/af/i/impression?a_id=5925529&p_id=54&pc_id=54&pl_id=616" width="1" height="1" style="border:none;" loading="lazy"></p>
+</section>
+</div>
+
+<div class="memo"><p class="memo-label">あわせて読みたい</p>
+<p><a href="danboru.html">引越しの梱包チェックリスト｜ダンボールの必要数の目安と荷造りの順番</a><br>
+<a href="gyosha.html">引越し業者の選び方｜見積もりの取り方と繁忙期・閑散期、単身と家族の違い</a><br>
+<a href="tetsuzuki.html">引越し前後の手続きリスト｜転出・転入、ライフライン、住所変更まとめ</a></p></div>
+
+<section id="faq"><h2><span class="no">FAQ</span>よくある質問</h2>
+<h3>Q. 結果のトラックサイズでそのまま予約できますか？</h3>
+<p>目安としてお使いください。家具の寸法や搬出経路で必要車両は変わるため、最終判断は業者の見積もりで確認してください。</p>
+<h3>Q. 入力内容は保存されますか？</h3>
+<p>されません。生成はブラウザ内のJavaScriptだけで行い、サーバーへの送信も保存もしていません。</p>
+</section>
+</main>
+<footer class="site-foot"><div class="foot-in">
+<p class="foot-logo">引越し・新生活<span class="accent">ナビ</span></p>
+<nav class="foot-nav"><a href="index.html#articles">記事一覧</a><a href="index.html#categories">カテゴリ</a><a href="privacy.html">プライバシーポリシー・運営者情報</a><a href="policy.html">選定基準・編集ポリシー</a></nav>
+<p class="foot-note">本サイトはアフィリエイト広告（Amazonアソシエイト、楽天アフィリエイト等）を利用しています。</p>
+<p class="foot-note">Amazonのアソシエイトとして、当メディアは適格販売により収入を得ています。</p>
+<p class="foot-note">© 暮らしラボ編集部</p>
+</div></footer>
+<script>
+(function(){
+var bar=document.getElementById('progress');
+function onScroll(){var h=document.documentElement;var max=h.scrollHeight-h.clientHeight;bar.style.width=(max>0?(h.scrollTop/max)*100:0)+'%';}
+window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+var peopleBase={1:15,2:25,3:35,4:45,5:55,6:65};
+document.getElementById('calc').addEventListener('click',function(){
+var people=parseInt(document.getElementById('people').value,10);
+var roomBase=parseFloat(document.getElementById('rooms').value);
+var factor=parseFloat(document.getElementById('amount').value);
+var boxes=Math.round(((peopleBase[people]+roomBase)/2)*factor);
+var low=Math.max(5,Math.round(boxes*0.8)),high=Math.round(boxes*1.2);
+var bigScore=0,bigNames=[];
+document.querySelectorAll('.big').forEach(function(c){if(c.checked){bigScore+=parseFloat(c.value);bigNames.push(c.getAttribute('data-name'));}});
+var score=boxes+bigScore;
+var truck=score<=15?'軽トラック／単身パックの検討圏':score<=25?'1〜2tショートの検討圏':score<=40?'2tトラックの検討圏':score<=60?'3tトラックの検討圏':'4t以上／複数台の検討圏';
+document.getElementById('result').innerHTML=
+'段ボールの目安：<strong>約'+boxes+'箱</strong>（幅を持たせると'+low+'〜'+high+'箱）<br>'
++'トラックサイズの目安：<strong>'+truck+'</strong><br>'
++'<small>※目安です。家具の寸法・搬出経路・業者の積み方で変わります。見積もりで確定してください。</small>';
+var lines=[];
+lines.push('引越し荷造りチェックリスト（'+people+'人／段ボール約'+boxes+'箱／'+truck+'）');
+lines.push('');
+lines.push('');
+lines.push('□ 季節外の衣類・寝具（'+people+'人分）');
+lines.push('□ 本・CD・DVD・趣味用品');
+lines.push('□ 来客用布団・予備のタオル');
+lines.push('');
+lines.push('□ キッチン：予備食器・調理器具・調味料（液体は袋＋テープ固定）');
+lines.push('□ リビング：飾り物・収納の中身・ケーブル類（機器ごとに袋分け）');
+lines.push('□ 寝室：衣類（ハンガーボックスがあればそのまま）');
+lines.push('□ 洗面・浴室：予備の洗剤・シャンプー類');
+if(bigNames.length){lines.push('');bigNames.forEach(function(n){lines.push('□ '+n);});}
+lines.push('');
+lines.push('□ 冷蔵庫の中身整理・電源と水抜き（業者の案内に従う）');
+lines.push('□ 洗濯機の水抜き・エアコン工事の日程確認');
+lines.push('□ カーテン・当日着る服以外の衣類');
+lines.push('');
+lines.push('□ トイレットペーパー・タオル・石けん・歯ブラシ');
+lines.push('□ スマホ充電器・カッター・ガムテープ・ゴミ袋');
+lines.push('□ 最低限の食器・コップ・常備薬');
+lines.push('□ 現金・通帳・印鑑・貴重品は自分で持ち運ぶ');
+lines.push('');
+lines.push('□ 段ボール大小あわせて約'+high+'箱（多めに確保）');
+lines.push('□ 布ガムテープ・緩衝材・油性ペン・ビニール袋');
+document.getElementById('checklist').value=lines.join('\n');
+document.getElementById('copymsg').textContent='';
+});
+document.getElementById('copy').addEventListener('click',function(){
+var ta=document.getElementById('checklist');
+if(!ta.value){document.getElementById('copymsg').textContent='先にチェックリストを生成してください。';return;}
+function done(){document.getElementById('copymsg').textContent='コピーしました。';}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(ta.value).then(done,function(){ta.select();document.execCommand('copy');done();});}
+else{ta.select();document.execCommand('copy');done();}
+});
+document.getElementById('print').addEventListener('click',function(){window.print();});
+})();
+</script>
+</body>
+</html>
