@@ -20,3 +20,4 @@ https://omni-labo.github.io/hikkoshi-navi/internet.html
 https://omni-labo.github.io/hikkoshi-navi/policy.html
 https://omni-labo.github.io/hikkoshi-navi/nimotsu-check.html
 https://omni-labo.github.io/hikkoshi-navi/hikari-hikaku-sim.html
+https://omni-labo.github.io/hikkoshi-navi/hanbouki.html
