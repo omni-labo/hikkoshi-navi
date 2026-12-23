@@ -21,3 +21,8 @@ https://omni-labo.github.io/hikkoshi-navi/policy.html
 https://omni-labo.github.io/hikkoshi-navi/nimotsu-check.html
 https://omni-labo.github.io/hikkoshi-navi/hikari-hikaku-sim.html
 https://omni-labo.github.io/hikkoshi-navi/hanbouki.html
+https://omni-labo.github.io/hikkoshi-navi/mitsumori-nansha.html
+https://omni-labo.github.io/hikkoshi-navi/tanshin-hikkoshi-3gatsu-hiyou.html
+https://omni-labo.github.io/hikkoshi-navi/taikyo-hiyou-souba.html
+https://omni-labo.github.io/hikkoshi-navi/aisatsu-hin-500en.html
+https://omni-labo.github.io/hikkoshi-navi/hikari-hikkoshi-tetsuzuki.html
